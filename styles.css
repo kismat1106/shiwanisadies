@@ -1,0 +1,118 @@
+:root {
+  color-scheme: light;
+  --paper: #f9f4ec;
+  --ink: #49172c;
+  --accent: #a81957;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+}
+
+.hero {
+  --progress: 0;
+  --header-title-size: clamp(1rem, 4.8vw, 2rem);
+  --header-center: max(2.75rem, calc(env(safe-area-inset-top) + 1.5rem));
+}
+
+.hero__stage {
+  position: relative;
+  isolation: isolate;
+  height: 100svh;
+  background: radial-gradient(ellipse at center, #fffaf4, var(--paper) 75%);
+}
+
+.hero__title {
+  position: absolute;
+  z-index: 1;
+  top: var(--header-center);
+  left: 50%;
+  width: max-content;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  font-size: var(--header-title-size);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: .065em;
+}
+
+.hero__logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: min(68vw, 54svh, 26rem);
+  height: auto;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hero__continue {
+  position: absolute;
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .75rem .9rem;
+  transform: translateX(-50%);
+  color: inherit;
+  white-space: nowrap;
+  text-underline-offset: .35em;
+  font: .75rem/1.4 system-ui, sans-serif;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.hero__continue:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.collection {
+  box-sizing: border-box;
+  min-height: 75svh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 4rem 1.25rem;
+  background: #f0e1e6;
+  text-align: center;
+}
+
+.collection h2 {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 5rem);
+  font-weight: 400;
+}
+
+.collection p {
+  margin: 0;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero--animated {
+    min-height: 220svh;
+  }
+
+  .hero--animated .hero__stage {
+    position: sticky;
+    top: 0;
+  }
+
+  .hero--animated .hero__title {
+    top: calc(50% + (var(--header-center) - 50%) * var(--progress));
+    --display-title-size: clamp(1.5rem, 9vw, 8.25rem);
+    font-size: calc(var(--display-title-size) + (var(--header-title-size) - var(--display-title-size)) * var(--progress));
+  }
+
+  .hero--animated .hero__logo {
+    opacity: var(--progress);
+    transform: translate(-50%, -50%) translateY(calc(2.75rem * (1 - var(--progress))));
+  }
+}
