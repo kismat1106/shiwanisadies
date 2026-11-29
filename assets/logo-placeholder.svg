@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
-  <circle cx="240" cy="240" r="239" fill="#fff8ef" stroke="#bc8a9d" stroke-width="2"/>
-  <circle cx="240" cy="240" r="218" fill="none" stroke="#bc8a9d"/>
-  <path d="M240 90c0 27-11 38-38 38 27 0 38 11 38 38 0-27 11-38 38-38-27 0-38-11-38-38z" fill="#a81957"/>
-  <text x="240" y="290" text-anchor="middle" fill="#a81957" font-family="Georgia, serif" font-size="148">SS</text>
-  <text x="240" y="350" text-anchor="middle" fill="#49172c" font-family="Georgia, serif" font-size="17" letter-spacing="4">SHIWANI SADIES</text>
-</svg>
