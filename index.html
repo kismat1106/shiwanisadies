@@ -6,12 +6,17 @@
   <meta name="theme-color" content="#f9f4ec">
   <title>Shiwani Sadies</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="src/foundation.css">
   <script src="hero.js" defer></script>
 </head>
 <body>
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__stage">
+        <nav class="showroom-nav" aria-label="Main navigation">
+          <a href="#collection">Collections</a>
+          <a href="#contact">Contact</a>
+        </nav>
         <h1 id="hero-title" class="hero__title">SHIWANI SADIES</h1>
         <img class="hero__logo" src="assets/logo.png" alt="" width="480" height="480">
         <a class="hero__continue" href="#collection">Explore the collection <span aria-hidden="true">↓</span></a>
@@ -23,5 +28,10 @@
       <p>Coming soon.</p>
     </section>
   </main>
+
+  <footer id="contact" class="showroom-contact" aria-labelledby="contact-title" tabindex="-1">
+    <h2 id="contact-title">Contact</h2>
+    <a href="https://www.tiktok.com/@shiwanisadies">Shiwani Sadies on TikTok</a>
+  </footer>
 </body>
 </html>
