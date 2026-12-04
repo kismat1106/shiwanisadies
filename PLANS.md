@@ -40,3 +40,14 @@
 
 - [ ] Visually inspect desktop, tablet, and mobile captures. Exercise keyboard, touch, reduced motion and WebGL fallback, and check loading, frame pacing, browser compatibility, metadata, sitemap, and verified structured data.
 - [ ] Document local development, deployment, media updates, and outstanding information. Record each phase's verified results before advancing.
+
+## Implementation and verification after the visual boards
+
+- [x] Index all eight inline boards in assets/references/README.md. The workspace has the text attachment only. Archival copies of the original image files remain outstanding.
+- [x] Refine the sticky logo reveal and implement a reusable textured WebGL grid. A spring moves the desktop cloth and drives its twist. Touch scrolling reveals a smaller study. The decorative UV texture is separate from the empty catalogue.
+- [x] Chromium checks covered the desktop cursor, protected navigation, reveal progress and end, mobile touch emulation, reduced motion and the no-WebGL navigation fallback.
+- [x] Replace the collection placeholder with a browsable index and six static collection destinations. The boutique opener uses the large interactive sculpture.
+- [x] Implement pinned photo changes and a depth gallery backed by an approved-media manifest. Browser checks used temporary intercepted QA records to exercise forward and reverse service scrolling, all six routes and return links, filtering, the close-up dialog, Escape, and the reduced-motion gallery. The live catalogue contains zero approved photographs.
+- [x] Document media updates, static deployment and local development in README.md.
+- [ ] Supply original research image files for archival storage, and approved photographs or original videos for category-specific art direction, suspended garments, final gallery pacing and colour review. The official TikTok profile request returned a waiting page.
+- [ ] Validate the populated showroom on physical mobile devices and other browser engines. Complete production metadata with the actual public domain and verified business details.

@@ -5,14 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f4ec">
   <title>Shiwani Sadies</title>
+  <meta name="description" content="Discover sarees, kurthas, blouses and menswear in the Shiwani Sadies digital showroom.">
+  <meta property="og:image" content="assets/logo.png">
+  <script type="module" src="src/showroom.js"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="src/foundation.css">
+  <link rel="stylesheet" href="src/collections.css">
   <script src="hero.js" defer></script>
+  <script type="module" src="src/fabric-cursor.js"></script>
 </head>
 <body>
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__stage">
+      <div class="hero__stage" data-fabric>
         <nav class="showroom-nav" aria-label="Main navigation">
           <a href="#collection">Collections</a>
           <a href="#contact">Contact</a>
@@ -23,9 +28,25 @@
       </div>
     </section>
 
-    <section id="collection" class="collection" aria-labelledby="collection-title" tabindex="-1">
-      <h2 id="collection-title">The Saree Collection</h2>
-      <p>Coming soon.</p>
+    <section id="collection" class="collection" data-fabric aria-labelledby="collection-title" tabindex="-1">
+      <div class="collection-intro"><h2 id="collection-title">The collections</h2></div>
+      <div class="service-sequence">
+        <figure class="service-scene" hidden><a tabindex="-1"><img alt=""></a></figure>
+        <ol class="service-titles">
+          <!-- collection index -->
+<li data-category="boutique-sarees" style="--tone:#efe4d6"><a href="collections/boutique-sarees/">Boutique sarees</a></li>
+<li data-category="sarees" style="--tone:#e9ddce"><a href="collections/sarees/">Traditional sarees</a></li>
+<li data-category="designer-sarees" style="--tone:#e4d2c7"><a href="collections/designer-sarees/">Designer sarees</a></li>
+<li data-category="kurthas" style="--tone:#e2e2d6"><a href="collections/kurthas/">Kurthas</a></li>
+<li data-category="blouses" style="--tone:#e8d8d3"><a href="collections/blouses/">Blouses</a></li>
+<li data-category="menswear" style="--tone:#d9d5cd"><a href="collections/menswear/">Gents’ coats and pants</a></li>
+<!-- /collection index -->
+        </ol>
+      </div>
+    </section>
+    <section class="archive" id="gallery" data-archive hidden aria-labelledby="gallery-title">
+      <h2 id="gallery-title">The visual archive</h2>
+      <div class="archive-corridor"><div class="archive-images"></div></div>
     </section>
   </main>
 

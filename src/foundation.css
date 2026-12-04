@@ -2,7 +2,8 @@
   --showroom-ivory: #f3efe6;
   --showroom-sand: #d6c9b5;
   --showroom-crimson: #8d142b;
-  --showroom-ink: #49172c;
+  --showroom-ink: #201d1a;
+  --showroom-gold: #af925e;
   --editorial-serif: Georgia, 'Times New Roman', serif;
   --interface-sans: system-ui, sans-serif;
   --page-gutter: clamp(1.25rem, 5vw, 5rem);
@@ -70,5 +71,27 @@
 
   .showroom-nav {
     min-height: 3.75rem;
+  }
+}
+
+.fabric-cursor {
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: clamp(12rem, 24vw, 20rem);
+  height: auto;
+  aspect-ratio: 1.72;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 .7rem .5rem rgb(57 25 18 / .19));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fabric-cursor { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero--animated .hero__logo {
+    clip-path: inset(calc((1 - var(--progress)) * 90%) 0 0 round 50% 50% 0 0);
   }
 }

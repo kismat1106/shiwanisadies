@@ -741,3 +741,7 @@ Shared conversation: https://chatgpt.com/share/6b12da6c-d2a0-83ee-b5ae-d3cd0a2c4
 - The Lando Norris helmet trigger is the pointer reference. Translate it into a piece of embroidered pallu near the logo and across eligible page areas. Isolate the gold embroidery circled in yellow. Use a high-resolution surface texture, with `z(x,y,t) = A sin²(kx − ωt)` as a starting displacement, then add twist, smaller wrinkles and pointer response.
 - Use the inspiration photos in the shared conversation as optional mood references. Use the shop’s own approved garments in the exhibition. Blender is an option for fabric assets, FFmpeg for extracting stills from original videos, and Vercel is a possible deployment platform.
 - Collect the original transparent logo or SVG if available, approved service names, high-resolution garments and detail photos, original videos, and any approved shop photos, story, tagline, location, phone number and hours. Short recordings can clarify reference interactions that fail to load or have changed.
+
+### Visual boards supplied in the follow-up
+
+The owner supplied eight inline references covering surface detail, suspended folds, the five-colour palette, the six-part visitor journey and the fabric schematic. The visual index in assets/references/README.md records each board. Keep the red pallu's edge continuous during a twist, use localized highlights on metallic threads, and allow the embroidered border to turn away from and back toward the light. The schematic's two slider values illustrate a pose. Its controls are research material.
