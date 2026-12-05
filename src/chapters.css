@@ -76,7 +76,7 @@ a { color:inherit }
 [data-movement="tailor"] .room-plate img { object-position:65% 32% }
 .room-contact .contact-links { display:flex; flex-wrap:wrap; gap:.45rem 1.5rem; align-items:center }
 .room-contact .contact-links a { font:1rem/1.35 Arial,sans-serif }
-.room-contact p { font:1rem/1.5 Arial,sans-serif }
+.room-contact .contact-message { font:400 clamp(1.5rem,2.6vw,2.6rem)/1.2 Georgia,serif; letter-spacing:-.025em; max-width:24em; margin:0 0 2rem }
 [data-category="sarees"] { --image-focus:65% 0%!important }
 .contact-links a { display:inline-flex!important; align-items:center; gap:.5rem; min-height:2.75rem }
 .contact-links svg { width:1rem; height:1rem; flex:none }

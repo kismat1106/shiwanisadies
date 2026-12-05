@@ -45,6 +45,6 @@ a { color:inherit }
 .opening-title { opacity:clamp(0,1.18 - var(--progress)*3.1,1) }
 .hero__logo { opacity:clamp(0,var(--progress)*2.15 - .74,1) }
 }
-.home-contact p { font:1.05rem/1.6 Arial,sans-serif; max-width:42rem; margin-bottom:2rem }
+.home-contact .contact-message { font:400 clamp(1.7rem,3.2vw,3.2rem)/1.2 Georgia,serif; letter-spacing:-.025em; max-width:25em; margin:0 0 2.5rem }
 .home-contact .contact-links { display:flex; flex-wrap:wrap; gap:.45rem 2rem; align-items:center }
 .home-contact .contact-links a:last-child { float:none; font-size:1rem; margin:0 }
