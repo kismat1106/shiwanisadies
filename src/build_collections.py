@@ -66,7 +66,7 @@ def detail_page(item, index):
   <link rel="icon" href="../../assets/logo.png"><title>{title} · Shiwani Sadies</title>
   <meta name="description" content="Explore the {title.lower()} collection at Shiwani Sadies and contact the boutique.">
   <meta property="og:image" content="https://kismat1106.github.io/shiwanisadies/assets/logo.png">
-  <link rel="stylesheet" href="../../src/chapters.css"><link rel="stylesheet" href="../../src/archive.css">
+  <link rel="stylesheet" href="../../src/chapters.css?v=contacts-2"><link rel="stylesheet" href="../../src/archive.css">
   <script type="module" src="../../src/showroom.js"></script>
 </head>
 <body class="collection-page" data-page-category="{slug}" data-movement="{item["movement"]}" style="{style(item)}">
@@ -101,11 +101,11 @@ def detail_page(item, index):
     <div><p class="room-label">Contact</p>
       <p>For weddings, festivals and special occasions.</p>
       <div class="contact-links">
-        <a href="tel:+9779857070144"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5 9 7.8 7.3 9.5c1.3 2.7 3.4 4.8 6.2 6.2l1.7-1.7 4.3 2.4-.7 3c-.2.8-.9 1.3-1.7 1.2C10.1 19.5 4.5 13.9 3.4 6.9c-.1-.8.4-1.5 1.2-1.7z"/></svg>Call +977 9857070144</a>
-        <a href="https://wa.me/9779857070144"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.2A8 8 0 1 1 20 11.5Z"/><path d="M9 8c.4 2.8 2.2 4.6 5 5.8l1.3-1.2 1.7.9c-.5 2.3-2.4 2.6-4.7 1.3-2.7-1.5-4.4-3.4-4.8-5.6C7.3 8.4 8 8 9 8Z"/></svg>WhatsApp +977 9857070144</a>
-        <a href="https://www.tiktok.com/@shiwanisadies"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v10.3a3.8 3.8 0 1 1-3.2-3.8v3a1 1 0 1 0 .4.8V3z"/><path d="M14 3c.4 2.7 2 4.3 5 4.5v3c-2-.1-3.7-.8-5-2"/></svg>TikTok @shiwanisadies</a>
-        <a href="https://www.facebook.com/sitakarkithapa.shiwani"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 21v-8h3l.5-3H14V8c0-1.1.5-1.8 2-1.8h1.7V3.3c-.5-.1-1.3-.3-2.4-.3-2.8 0-4.6 1.7-4.6 4.8V10H8v3h2.7v8Z"/></svg>Facebook</a>
-        <a href="https://maps.app.goo.gl/2LLpAvEHcgU4pxyC6"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Amarpath, Butwal-04, Nepal</a>
+        <a href="tel:+9779857070144"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5 9 7.8 7.3 9.5c1.3 2.7 3.4 4.8 6.2 6.2l1.7-1.7 4.3 2.4-.7 3c-.2.8-.9 1.3-1.7 1.2C10.1 19.5 4.5 13.9 3.4 6.9c-.1-.8.4-1.5 1.2-1.7z"/></svg>Call +977 9857070144</a>
+        <a href="https://wa.me/9779857070144"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.2A8 8 0 1 1 20 11.5Z"/><path d="M9 8c.4 2.8 2.2 4.6 5 5.8l1.3-1.2 1.7.9c-.5 2.3-2.4 2.6-4.7 1.3-2.7-1.5-4.4-3.4-4.8-5.6C7.3 8.4 8 8 9 8Z"/></svg>WhatsApp +977 9857070144</a>
+        <a href="https://www.tiktok.com/@shiwanisadies"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v10.3a3.8 3.8 0 1 1-3.2-3.8v3a1 1 0 1 0 .4.8V3z"/><path d="M14 3c.4 2.7 2 4.3 5 4.5v3c-2-.1-3.7-.8-5-2"/></svg>TikTok @shiwanisadies</a>
+        <a href="https://www.facebook.com/sitakarkithapa.shiwani"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 21v-8h3l.5-3H14V8c0-1.1.5-1.8 2-1.8h1.7V3.3c-.5-.1-1.3-.3-2.4-.3-2.8 0-4.6 1.7-4.6 4.8V10H8v3h2.7v8Z"/></svg>Facebook</a>
+        <a href="https://maps.app.goo.gl/2LLpAvEHcgU4pxyC6"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Amarpath, Butwal-04, Nepal</a>
       </div>
     </div>
     <div><p class="room-label">Next collection</p><a href="../{following["slug"]}/">{escape(following["title"])} <span aria-hidden="true">→</span></a></div>
