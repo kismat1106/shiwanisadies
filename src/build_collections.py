@@ -56,10 +56,7 @@ def detail_page(item, index):
     following = collections[(index+1) % total]
     href = f'../../#chapter-{slug}'
     art = f'../../assets/artwork/{slug}.webp'
-    if slug == "boutique-sarees":
-        sculpture = '<canvas class="collection-sculpture" aria-hidden="true"></canvas>'
-    else:
-        sculpture = ''
+    sculpture = ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -101,7 +98,16 @@ def detail_page(item, index):
     </section>
   </main>
   <footer class="room-contact" id="contact">
-    <div><p class="room-label">Enquiries</p><a class="room-contact-link" href="https://www.tiktok.com/@shiwanisadies">Contact the boutique <span aria-hidden="true" class="diagonal"></span></a></div>
+    <div><p class="room-label">Contact</p>
+      <p>For weddings, festivals and special occasions.</p>
+      <div class="contact-links">
+        <a href="tel:+9779857070144">Call +977 9857070144</a>
+        <a href="https://wa.me/9779857070144">WhatsApp +977 9857070144</a>
+        <a href="https://www.tiktok.com/@shiwanisadies">TikTok @shiwanisadies</a>
+        <a href="https://www.facebook.com/sitakarkithapa.shiwani">Facebook</a>
+        <a href="https://maps.app.goo.gl/2LLpAvEHcgU4pxyC6">Amarpath, Butwal-04, Nepal</a>
+      </div>
+    </div>
     <div><p class="room-label">Next collection</p><a href="../{following["slug"]}/">{escape(following["title"])} <span aria-hidden="true">→</span></a></div>
   </footer>
 </body>

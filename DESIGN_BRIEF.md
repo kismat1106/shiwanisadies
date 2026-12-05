@@ -1,3 +1,5 @@
+> Owner update, 5 December 2026. The homepage cursor fabric effect is removed. Contact information is +977 9857070144 for telephone and WhatsApp, TikTok @shiwanisadies, Facebook https://www.facebook.com/sitakarkithapa.shiwani, and Amarpath, Butwal-04, Nepal https://maps.app.goo.gl/2LLpAvEHcgU4pxyC6. Mention wedding and festival clothing. The former boutique hand-held saree illustration belongs in the traditional collection. Boutique sarees feature georgette, with the owner’s two red embroidered saree images as references.
+
 > Current commission, 5 December 2026. This brief takes precedence wherever it changes the earlier commission. The previous brief and conversation notes follow the current commission for historical context.
 
 # SHIWANI SADIES — COMPLETE CREATIVE AND TECHNICAL REDESIGN

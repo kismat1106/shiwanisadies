@@ -74,3 +74,7 @@ a { color:inherit }
 .diagonal::after { width:.83em; border-top:1px solid; transform-origin:right; transform:rotate(-45deg) }
 .room-plate:not(.approved-plate) img { aspect-ratio:1.4; object-fit:cover; object-position:60% 48% }
 [data-movement="tailor"] .room-plate img { object-position:65% 32% }
+.room-contact .contact-links { display:grid; gap:1rem; justify-items:start }
+.room-contact .contact-links a { font:1rem/1.35 Arial,sans-serif }
+.room-contact p { font:1rem/1.5 Arial,sans-serif }
+[data-category="sarees"] { --image-focus:65% 0%!important }
