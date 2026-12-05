@@ -27,11 +27,14 @@ export function populateArchive(section, photos) {
       caption.textContent = photo.title;
       dialog.showModal();
     });
+    const label = document.createElement("small");
+    label.textContent = photo.title;
+    button.append(label);
     stage.append(button);
     return button;
   });
   section.hidden = false;
-  if (photos.length === 1) return;
+  if (photos.length === 1 || !CSS.supports('perspective', '850px')) return;
   const media = matchMedia('(min-width: 750px) and (prefers-reduced-motion: no-preference) and (hover: hover)');
   corridor.style.setProperty('--distance', (photos.length * 68 + 100) + 'svh');
   let frame = 0;
@@ -40,11 +43,14 @@ export function populateArchive(section, photos) {
     if (!media.matches || reading) return;
     const rect = corridor.getBoundingClientRect();
     const progress = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height - stage.clientHeight)));
-    const camera = progress * (photos.length - 1);
+    const camera = progress * (photos.length - .65) - .12;
+    stage.style.perspectiveOrigin = (50 + Math.sin(camera * 1.7) * 4) + "% 47%";
     buttons.forEach((button, i) => {
       const depth = i - camera;
-      const opacity = Math.max(0, Math.min(1, 1 + depth * 1.8, 1.25 - depth * .58));
-      button.style.transform = 'translateZ(' + (-depth * 580) + 'px)';
+      const opacity = Math.max(0, Math.min(1, 1.8 + depth * 2.8, 1.32 - depth * .32));
+      const wall = i % 2 ? -1 : 1;
+      const yaw = wall * (12 + Math.min(1,Math.abs(depth)) * 13);
+      button.style.transform = 'translateZ(' + (-depth * 680) + 'px) rotateY(' + yaw + 'deg)';
       button.style.opacity = opacity;
       button.style.visibility = opacity < .05 ? 'hidden' : 'visible';
       button.style.zIndex = buttons.length - i;

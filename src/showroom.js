@@ -1,4 +1,4 @@
-import { loadFabric } from './fabric-mesh.js';
+import { initChapters } from './chapters.js';
 import { populateArchive } from './spatial-archive.js';
 
 const catalogue = new URL('../assets/catalogue/', import.meta.url);
@@ -16,48 +16,11 @@ async function approvedPhotos() {
   }));
 }
 
-function services(photos) {
-  const scene = document.querySelector('.service-scene');
-  if (!scene || !photos.length) return;
-  const titles = Array.from(document.querySelectorAll('[data-category]'));
-  const images = titles.map(row => photos.find(photo => photo.category === row.dataset.category));
-  titles.forEach((row, i) => row.classList.toggle('has-photo', Boolean(images[i])));
-  const img = scene.querySelector('img');
-  let active = null;
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  function update() {
-    const mid = innerHeight * .52;
-    const index = titles.findIndex(row => row.getBoundingClientRect().bottom > mid);
-    const photo = images[index];
-    scene.hidden = !photo;
-    if (photo && active !== photo) {
-      img.parentElement.href = titles[index].querySelector('a').href;
-      img.src = photo.src;
-      img.alt = photo.alt;
-    }
-    if (photo && motion.matches) {
-      const bounds = titles[index].getBoundingClientRect();
-      const progress = Math.min(1, Math.max(0, (mid - bounds.top) / bounds.height));
-      img.style.transform = `translateY(${(progress - .5) * -24}px) rotate(${(progress - .5) * 3}deg)`;
-    } else img.style.transform = '';
-    active = photo;
-  }
-  let pending = false;
-  function schedule() {
-    if (!pending) requestAnimationFrame(() => { pending = false; update(); });
-    pending = true;
-  }
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  motion.addEventListener('change', schedule);
-  update();
-}
-
 async function sculpture(canvas) {
   let mesh;
-  try { mesh = await loadFabric(canvas); } catch { return; }
+  try { const {loadFabric} = await import("./fabric-mesh.js"); mesh = await loadFabric(canvas); } catch { return; }
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  canvas.parentElement.querySelector('.study-credit').hidden = false;
+  canvas.parentElement.classList.add('has-mesh');
   let visible = false, frame = 0, x = 0, y = 0, tx = 0, ty = 0;
   function draw(now) {
     frame = 0;
@@ -69,6 +32,8 @@ async function sculpture(canvas) {
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(draw); }
   const opening = canvas.closest('header');
+  if(matchMedia('(pointer:coarse)').matches) addEventListener('scroll',()=>{ty=Math.min(1, scrollY/innerHeight*2);schedule();},{passive:true});
+  canvas.addEventListener('webglcontextlost',()=>{visible=false;canvas.parentElement.classList.remove('has-mesh');});
   opening.addEventListener('pointermove', event => {
     const rect = opening.getBoundingClientRect();
     tx = (event.clientX / rect.width - .5) * 2;
@@ -84,26 +49,47 @@ async function sculpture(canvas) {
   });
 }
 
+const sequence = document.querySelector('[data-chapters]');
+if (sequence) initChapters(sequence);
 const canvas = document.querySelector('.collection-sculpture');
 if (canvas) sculpture(canvas);
 const category = document.body.dataset.pageCategory;
-approvedPhotos().then(photos => {
+if (category && !canvas) import('./garment-relief.js').then(({initRelief}) => initRelief(document.querySelector('[data-detail]'), category));
+
+const studies = document.querySelector('[data-studies]');
+if (studies) {
+  const photos = [...sequence.querySelectorAll('.chapter')].map(chapter => {
+    const img = chapter.querySelector('img');
+    const title = chapter.getAttribute('aria-label') + ' · exhibition artwork';
+    return {src:img.src, thumbnail:img.src, title, alt:img.alt, width:1000, height:1250};
+  });
+  populateArchive(studies, photos);
+}
+const archive = document.querySelector('[data-archive]');
+if (archive) approvedPhotos().then(photos => {
   const selection = category ? photos.filter(photo => photo.category === category) : photos;
-  services(photos);
-  if (selection.length) {
-    populateArchive(document.querySelector('[data-archive]'), selection);
-    if (category && !canvas) {
-      const photo = new Image();
-      photo.className = 'collection-photo';
-      photo.src = selection[0].src;
-      photo.alt = selection[0].alt;
-      document.querySelector('.collection-opening').prepend(photo);
-    }
-    if (!category) {
-      const gallery = document.createElement('a');
-      gallery.textContent = 'Gallery';
-      gallery.href = '#gallery';
-      document.querySelector('.showroom-nav').firstElementChild.after(gallery);
-    }
+  if (!selection.length) return;
+  if (sequence) {
+    sequence.querySelectorAll('.chapter').forEach(chapter => {
+      const photo = selection.find(item => item.category === chapter.dataset.category);
+      if (!photo) return;
+      const image = chapter.querySelector('img');
+      image.src = photo.src;
+      image.alt = photo.alt;
+      chapter.querySelector('[data-credit]').textContent = photo.title + ' · Boutique archive';
+    });
+  } else if (category) {
+    const plate = document.querySelector('.room-plate');
+    plate.classList.add('approved-plate');
+    plate.querySelector('img').src = selection[0].src;
+    plate.querySelector('img').alt = selection[0].alt;
+    plate.querySelector('figcaption').textContent = selection[0].title + ' · Boutique archive';
+  }
+  populateArchive(archive, selection);
+  if (!category) {
+    const gallery = document.createElement('a');
+    gallery.textContent = 'Archive';
+    gallery.href = '#gallery';
+    document.querySelector('.showroom-nav div').append(gallery);
   }
 }).catch(error => console.warn('Could not load showroom photographs.', error));

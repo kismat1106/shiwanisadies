@@ -1,0 +1,76 @@
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+a { color:inherit }
+:focus-visible { outline:2px solid currentColor; outline-offset:5px }
+.room-skip { position:fixed; left:1rem; top:-6rem; z-index:20; background:white; color:#25141c; padding:1rem }
+.room-skip:focus { top:1rem }
+.chapter-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.chapter-sequence { position:relative }
+.chapter-stage,.room-opening { position:relative; isolation:isolate }
+.chapter { position:relative; height:100svh; overflow:clip; color:#fff3e7; background:var(--chapter-tone); display:flex; align-items:center }
+.chapter-art,.room-visual { position:absolute; inset:0; z-index:-1; overflow:clip }
+.chapter-art img,.room-image,.room-relief { width:68%; height:100%; margin-left:32%; object-fit:cover; object-position:var(--image-focus); mask-image:linear-gradient(90deg,transparent,#000 21%) }
+.chapter-art { z-index:0 }
+.chapter-info,.room-heading { position:relative; padding:0 6vw; max-width:64%; z-index:1 }
+.chapter-title,.room-notes h2 { font:normal clamp(4rem,9vw,12rem)/.86 Georgia,serif; margin:0; letter-spacing:-.075em }
+.chapter-title span { display:block }.chapter-title span:nth-child(2) { font-family:'Times New Roman',serif; font-style:italic; margin-left:.32em; font-size:1.12em }
+.chapter-title a { text-decoration:none }
+.chapter-kicker,.chapter-caption,.room-index,.room-label,.room-foot,.chapter-enter { font:500 .74rem/1.4 Arial,sans-serif;letter-spacing:.11em; text-transform:uppercase }
+.chapter-kicker,.room-index { margin:0 0 2rem }.chapter-kicker span,.room-index span { opacity:.7; margin-left:.55rem }
+.chapter-enter { display:inline-flex; gap:1.8rem; align-items:center; margin-top:3rem; text-decoration:none; padding:.5rem 0; border-bottom:1px solid #fff8 }
+.chapter-caption { position:absolute; right:5vw; bottom:4.5vh; margin:0; padding:.35rem .5rem; background:#21171aa3; font-size:.6rem }
+.chapter-navigation { position:absolute; left:6vw; bottom:4.5svh; z-index:4; display:flex; gap:.55rem }
+.chapter-navigation button { width:42px; height:42px; border:1px solid #fff8; background:#21171ab8; color:white; font:1.25rem Georgia; border-radius:50%; cursor:pointer }
+.chapter-navigation button:disabled { opacity:.35; cursor:default }
+.choreographed { height:calc((var(--chapter-count) + .18)*100svh) }
+.choreographed .chapter-stage { position:sticky; top:0; height:100svh; overflow:clip; background:#21171a }
+.choreographed .chapter { position:absolute; inset:0; clip-path:inset(calc(var(--enter,0)*100%) 0 0); visibility:var(--seen,hidden) }
+.choreographed .chapter-info { transform:translateY(calc((var(--enter,0)*.85 - var(--leave,0)) * 14vh)) }
+.choreographed .chapter-art img { transform-origin:72% 0; transform:translateY(calc((var(--enter,0) - var(--leave,0))*var(--travel,5%))) rotate(calc((var(--enter,0) + var(--leave,0))*var(--angle,-3deg))) scale(1.08) }
+[data-movement="unfold"] { --angle:4deg; --travel:2% }
+[data-movement="turn"] { --angle:-6deg; --travel:8% }
+[data-movement="hang"] { --angle:1.4deg; --travel:5% }
+[data-movement="detail"] { --angle:-1deg; --travel:3.5% }
+[data-movement="tailor"] { --angle:0deg; --travel:2% }
+.collection-page { margin:0; color:var(--chapter-ink); background:var(--chapter-paper) }
+.room-opening { height:100svh; overflow:clip; color:#fff3e9; background:var(--chapter-tone); display:flex; align-items:center }
+.room-nav,.room-foot { position:absolute; inset-inline:5vw; display:flex; align-items:center; gap:2rem }
+.room-nav { top:0; padding:1.5rem 0; border-bottom:1px solid #fff5; font: .85rem Arial,sans-serif }
+.room-nav a,.room-foot a { text-decoration:none }.room-nav .room-brand { font:1.5rem Georgia;letter-spacing:-.05em; margin-right:auto }
+.room-foot { bottom:4svh; justify-content:space-between; font-size:.65rem; border-top:1px solid #fff6; padding-top:1rem }
+.room-heading { pointer-events:none }
+.room-visual { z-index:-1 }
+.room-relief { position:absolute; inset:0; pointer-events:none }
+.collection-sculpture { width:74%; height:88%; position:absolute; right:-6%; top:4%; opacity:0 }
+[data-page-category="boutique-sarees"] .room-visual.has-mesh { background:url('../assets/artwork/stage.webp') center/cover }
+.has-mesh .collection-sculpture { opacity:1 }.has-mesh .room-image,.has-relief .room-image { visibility:hidden }
+[data-page-category="menswear"] .room-heading,[data-page-category="blouses"] .room-heading { align-self:flex-end; margin-bottom:19svh }
+[data-page-category="designer-sarees"] .room-heading { align-self:flex-start; margin-top:22svh }
+.room-notes { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:8%; padding:12vh 7vw }
+.room-label { margin:0 0 2rem }.room-notes h2 { font-size:clamp(3rem,6.8vw,7rem); max-width:10ch }
+.room-note { font:clamp(1.05rem,1.7vw,1.5rem)/1.45 Georgia; max-width:32ch }
+.room-plate { margin:0 }.room-plate img { width:100%; max-height:65vh; object-fit:cover; object-position:var(--image-focus) }.room-plate figcaption { font:.75rem Arial; padding:.7rem 0 }
+[data-movement="tailor"] .room-plate,[data-movement="detail"] .room-plate { grid-column:1;grid-row:1 }
+.room-contact { padding:4.5rem 7vw; background:var(--chapter-tone); color:#fff3e9; display:flex;justify-content:space-between;align-items:end;gap:2rem }.room-contact a { font:clamp(1.35rem,3.4vw,3.5rem)/1 Georgia;text-decoration-thickness:1px;text-underline-offset:.22em }
+@view-transition {navigation:auto}
+@media(max-width:700px){
+.chapter-art img,.room-image,.room-relief { width:100%;height:79%;margin:0;object-position:50% 34%;mask-image:linear-gradient(#000 57%,transparent 100%) }
+.chapter {align-items:flex-end}.chapter-info {padding:0 6vw 18svh;max-width:98%}
+.chapter-title {font-size:clamp(3.9rem,16vw,7rem)}.chapter-kicker,.room-index {margin-bottom:1rem}
+.chapter-enter {margin-top:1.5rem}.chapter-caption {font-size:.54rem}
+.room-opening {align-items:end}.room-heading,.collection-page .room-heading {align-self:auto;margin:0 0 16svh;max-width:98%}
+.room-nav {gap:1rem;padding:1.3rem 0}.room-nav .room-brand {font-size:1.2rem}.room-foot {font-size:.57rem}
+.collection-sculpture {width:118%;right:-9%;top:9%;height:57%}
+.room-notes {grid-template-columns:1fr;padding:4rem 6vw;gap:1.5rem}
+[data-movement] .room-plate {grid-row:auto;grid-column:auto}
+.room-contact {align-items:start;flex-direction:column;padding:3rem 6vw}.room-contact .room-label {margin-bottom:.7rem}
+}
+.room-image { view-transition-name:collection-art }
+[data-movement="suspend"] { --image-focus:65% 0%!important }
+.choreographed .chapter-info { opacity:clamp(0,1 - var(--enter,0)*2.9 - var(--leave,0)*2.4,1) }
+.diagonal { display:inline-block; width:.8em; height:.8em; position:relative }
+.diagonal::before,.diagonal::after { content:''; position:absolute; right:.05em; top:.11em }
+.diagonal::before { width:.5em; height:.5em; border:solid currentColor; border-width:1px 1px 0 0 }
+.diagonal::after { width:.83em; border-top:1px solid; transform-origin:right; transform:rotate(-45deg) }
+.room-plate:not(.approved-plate) img { aspect-ratio:1.4; object-fit:cover; object-position:60% 48% }
+[data-movement="tailor"] .room-plate img { object-position:65% 32% }

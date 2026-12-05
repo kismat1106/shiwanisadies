@@ -1,3 +1,618 @@
+> Current commission, 5 December 2026. This brief takes precedence wherever it changes the earlier commission. The previous brief and conversation notes follow the current commission for historical context.
+
+# SHIWANI SADIES — COMPLETE CREATIVE AND TECHNICAL REDESIGN
+
+## IMPORTANT: THE CURRENT WEBSITE IS NOT ACCEPTABLE
+
+Current deployment:
+https://kismat1106.github.io/shiwanisadies/
+
+The previous implementation has failed to capture the creative ambition, visual sophistication, immersive interactions and artistic quality of my references.
+
+I am not requesting minor improvements, colour changes, additional animations or incremental adjustments.
+
+I am commissioning a complete visual redesign.
+
+You have permission to replace the existing frontend architecture, components, layouts, animations and visual assets wherever necessary. Preserve verified business information, functional infrastructure and deployment compatibility.
+
+Do not treat the current website as the visual foundation for the redesign.
+
+Act as an integrated team of award-winning creative directors, luxury fashion art directors, computational artists, WebGL engineers, motion designers and senior frontend developers.
+
+The standard is an Awwwards Site of the Day contender, not an ordinary small-business website.
+
+## 1. Understand the business
+
+Shiwani Sadies is my mother's clothing and boutique business.
+
+Official TikTok:
+https://www.tiktok.com/@shiwanisadies
+
+Our collections include boutique sarees, traditional sarees, designer sarees, kurthas, blouses, gents' coats and pants, and other garments.
+
+This is NOT an e-commerce website.
+
+It is an immersive digital fashion exhibition that introduces our craftsmanship, presents authentic products and encourages customers to visit or contact our physical shop.
+
+No shopping carts, prices, checkout systems or conventional e-commerce components.
+
+## 2. Study the references properly
+
+Open and interact with all five websites using a graphical browser where available.
+
+Do not simply retrieve their HTML, read their text or inspect their metadata.
+
+Study their actual rendered compositions, cursor interactions, scroll progression, typography, lighting, animation timing, object movement and transitions.
+
+References:
+
+https://landonorris.com/
+https://en.manayerbamate.com/
+https://www.metalab.com/
+https://lusion.co/
+https://joshpuckett.me/
+
+Use browser automation and screenshots to understand them where possible.
+
+If a specific effect cannot be accessed or has changed, follow my written description and attached visual references.
+
+Do not copy their branding or proprietary assets.
+
+For each reference, identify the interaction principle and implement an original fashion-oriented equivalent.
+
+Do not use these websites as vague aesthetic inspiration. They define the expected quality and ambition of the experience.
+
+## 3. Creative concept: THE LIVING FABRIC
+
+The entire experience should feel like fabric has come alive.
+
+The fabric is the visual protagonist.
+
+The website should feel like entering a contemporary fashion exhibition where textiles float, bend, twist, respond to human movement and reveal their craftsmanship.
+
+Combine South Asian textile heritage with contemporary international digital design.
+
+Avoid the predictable appearance of traditional clothing websites.
+
+Do not default to beige backgrounds, gold typography and decorative floral borders merely because this is a boutique.
+
+Luxury should be communicated through composition, restraint, material quality, typography, lighting and movement.
+
+Create a distinctive visual identity rather than using a premade aesthetic.
+
+## 4. Non-negotiable visual requirements
+
+Use cinematic, edge-to-edge compositions.
+
+Use typography as an architectural element.
+
+Create dramatic differences in scale.
+
+Establish foreground, middle ground and background.
+
+Give the visual objects real dimensionality.
+
+Use sophisticated negative space without allowing the website to feel unfinished or empty.
+
+Compose each viewport individually.
+
+Create visual continuity between sections.
+
+Every section must look intentionally art-directed, even when the animation is paused.
+
+Do not build a standard website and subsequently attach 3D effects.
+
+Design the entire composition around the effects.
+
+## 5. Opening experience — Lando Norris reference
+
+The opening should not resemble a standard website hero.
+
+Do not use the predictable combination of a centered heading, subtitle, CTA button and background photograph.
+
+Create a full-viewport introductory scene with a distinctive environmental background.
+
+Keep navigation minimal and visually integrated.
+
+As the visitor begins scrolling, choreograph the appearance of the authentic Shiwani Sadies logo.
+
+The logo should be large, iconic and spatially integrated into the scene.
+
+Do not simply place the brand name in an oversized font and claim that the logo animation is complete.
+
+Use the actual supplied logo.
+
+Make the introductory sequence feel like the opening title of a premium fashion campaign.
+
+Use controlled acceleration, deceleration, layering and reveal timing.
+
+The visitor should immediately understand that this is not an ordinary clothing website.
+
+## 6. Signature cursor interaction — critical requirement
+
+This is the defining feature of the entire website.
+
+Study the cursor-triggered helmet interaction on Lando Norris's website, as described in my original brief.
+
+Replace the helmet concept with a sculptural, three-dimensional piece of embroidered saree fabric.
+
+The effect must work across suitable regions throughout the homepage, including the logo area.
+
+When the visitor moves the cursor:
+
+- A piece of embroidered saree material appears.
+- The fabric reacts to the direction and speed of movement.
+- It bends and twists naturally.
+- It exhibits inertia and delayed secondary motion.
+- Its movement settles smoothly when the cursor stops.
+- It disappears elegantly when the pointer leaves the interactive region.
+
+The fabric must be recognizable as actual saree material.
+
+Use the attached embroidery references.
+
+I specifically want the decorative embroidered border and a narrow portion of the surrounding fabric, not an image of an entire person wearing a saree.
+
+The overall shape should resemble a curved, irregular, flowing ribbon of textile.
+
+A mathematical inspiration for its curvature is:
+
+z(u,v,t) = A sin²(ku - wt)
+
+This is only the starting point.
+
+Introduce secondary waves, torsion, nonuniform folds, pointer displacement, damping and realistic variation.
+
+Do not make the cloth look like a mathematical graph.
+
+Do not create a flat rectangular plane that merely rotates.
+
+Do not create a red ribbon with generic gold stripes.
+
+Do not use emoji-like fabric illustrations.
+
+Do not use a rectangular photograph that follows the cursor.
+
+Do not use an SVG wave as a substitute for a convincing textile object.
+
+Use a sufficiently subdivided 3D mesh, custom vertex deformation, properly mapped high-resolution embroidery textures and physically based materials.
+
+The actual embroidery must remain visible as the fabric bends.
+
+Use appropriate normal maps, roughness maps and lighting.
+
+The fabric should have visible depth, texture and self-shadowing.
+
+If a suitable texture does not exist, prepare one from approved product photographs. Do not invent product embroidery and misrepresent it as our actual stock.
+
+A decorative synthetic textile asset may be used for the interaction if clearly separated from product photographs.
+
+Create an isolated development scene for this effect.
+
+Do not consider it finished until it resembles recognizable, luxurious fabric rather than a primitive computer-generated surface.
+
+## 7. Environmental background — Metalab reference
+
+The background must be an integral part of the spatial experience.
+
+Study the actual background treatment of Metalab.
+
+Adapt its dimensionality, motion, lighting and visual atmosphere into an original textile-oriented environment.
+
+Do not substitute a standard CSS gradient.
+
+Do not use randomly moving gradient blobs.
+
+Do not add excessive glow, glassmorphism or unrelated particles.
+
+Create an art-directed environment with real spatial depth, subtle atmospheric movement and controlled lighting.
+
+The scene may use WebGL, custom shaders, layered surfaces or an optimized equivalent.
+
+The environment must react coherently to the foreground objects.
+
+Its colour palette should be derived from the brand and approved garments.
+
+The backdrop should not overpower the saree.
+
+## 8. Scroll-driven collections — MANA reference
+
+Completely rethink the collections section.
+
+Do not show six ordinary service cards.
+
+Do not use a conventional list with a small thumbnail beside each title.
+
+Do not use a generic product carousel.
+
+Create a cinematic sequence inspired by MANA's choreographed product presentation.
+
+Use a pinned viewport or equivalent scroll-controlled scene.
+
+Present each collection as its own visual chapter.
+
+The collection titles should be bold, expressive and spatially integrated with the garment.
+
+For boutique sarees:
+
+Show a realistic hand entering from above or from an intentionally composed edge of the viewport, holding a beautiful embroidered saree.
+
+The fabric hangs under gravity and moves gently.
+
+Its decorative border should be clearly visible.
+
+The garment should occupy a substantial portion of the screen.
+
+Do not place the hand and garment inside a rectangular card.
+
+The hand and saree must form a convincing unified composition.
+
+As the visitor scrolls:
+
+- The current garment moves out of the composition.
+- The next garment enters naturally.
+- Typography transitions in synchronization.
+- Background and lighting adjust subtly.
+- The scene retains a coherent spatial identity.
+
+Create corresponding visual compositions for traditional sarees, designer sarees, kurthas, blouses and menswear.
+
+Use the movement appropriate to each type of garment.
+
+Do not mechanically reuse the same fabric animation for structured coats, blouses and every other product.
+
+Each service must feel individually designed.
+
+Make the active collection clickable.
+
+Provide clear, accessible navigation without destroying the immersive appearance.
+
+## 9. Collection detail pages — Lusion reference
+
+Every collection must have a dedicated page.
+
+The first viewport of each page should be an immersive visual composition inspired by Lusion's interactive 3D experiences.
+
+For the boutique saree page, the central hero object should be a large, sculptural embroidered saree.
+
+It should float, twist and curve within a carefully lit environment.
+
+Pointer movement should affect its geometry, perspective and secondary motion.
+
+Use real depth and mesh deformation rather than translating an image across the screen.
+
+The sculpture should occupy approximately 60–80% of the desktop viewport where composition permits.
+
+The visitor should be able to appreciate the embroidery immediately.
+
+Typography should complement the sculpture, not cover it unnecessarily.
+
+The transition from the homepage collection sequence into the dedicated page should feel continuous, as if the visitor is entering the world of that garment.
+
+Use a shared-element transition or another convincing spatial transition where technically appropriate.
+
+Below the interactive opening, create a professionally art-directed editorial gallery with authentic product photography, meaningful detail images and concise collection information.
+
+Do not use the same template with a different heading for every page.
+
+Give every collection its own character while retaining a coherent brand system.
+
+## 10. Spatial archive — Josh Puckett reference
+
+Create a genuinely immersive perspective-based photographic gallery.
+
+The gallery should feel like travelling through an exhibition tunnel of our work.
+
+Do not create a normal horizontal slider.
+
+Do not create a grid with perspective applied to the container.
+
+Arrange photographs at different positions and depths in three-dimensional space.
+
+As the visitor scrolls, the virtual camera moves through the scene.
+
+Photographs gradually approach, reveal themselves and pass through the field of view.
+
+Use sophisticated perspective, depth, occlusion, spacing and controlled camera motion.
+
+Maintain image proportions and clarity.
+
+Make the selected photographs large enough to appreciate the garments.
+
+The archive should contain curated still images from our actual TikTok videos and original product photographs.
+
+Do not use embedded TikTok players as a substitute.
+
+Do not duplicate the same photograph repeatedly to fill the tunnel.
+
+Allow photographs to be opened for closer inspection.
+
+Provide an accessible conventional gallery fallback for reduced-motion and unsupported devices.
+
+## 11. Photography and authentic assets
+
+The quality of the photographs is as important as the code.
+
+Review the official TikTok account where permitted.
+
+Obtain suitable still frames from approved original video files.
+
+Prepare an intentionally curated collection of images.
+
+Enhance them using:
+
+- Controlled exposure correction
+- Accurate white balance
+- Noise reduction
+- Professional cropping
+- Background cleanup
+- Subtle sharpening
+- Consistent editorial colour grading
+
+Do not alter garment colours, embroidery patterns, stitching, materials or designs.
+
+Do not generate unrelated sarees and claim they are our products.
+
+Use genuine assets wherever the website represents our actual business.
+
+Decorative CGI assets must remain distinguishable from the product archive.
+
+Create high-quality transparent cutouts of suitable garments for compositing.
+
+Avoid obvious rectangular backgrounds, white outlines, harsh masking and poorly extracted edges.
+
+Where appropriate, create normal and roughness maps for actual fabric textures.
+
+If TikTok media is inaccessible, explicitly list the missing assets and provide a local media-import workflow.
+
+Do not bypass platform restrictions.
+
+Do not silently populate the website with unrelated stock imagery.
+
+## 12. Typography and graphic design
+
+Typography must be distinctive, expressive and editorial.
+
+Explore custom typographic arrangements rather than generic combinations of a serif headline and a small sans-serif subtitle.
+
+Use carefully controlled scale, tracking, alignment, line breaks and rhythm.
+
+Make the logo and major collection names part of the graphic composition.
+
+Avoid repetitive promotional phrases such as:
+
+- Discover timeless elegance
+- Where tradition meets modernity
+- Crafted with passion
+- Elevate your style
+
+Do not use filler copy to occupy space.
+
+Use concise, meaningful text.
+
+Develop a consistent typographic and spacing system.
+
+## 13. Motion direction
+
+All motion should belong to one coherent system.
+
+Motion must express physical qualities of clothing, including softness, weight, tension, momentum and drape.
+
+Avoid the standard AI-generated animation vocabulary of elements repeatedly fading upward.
+
+Use scroll-linked composition changes, masking, spatial reveals, camera movement and physically informed object animation.
+
+Apply motion thoughtfully.
+
+Do not animate every element continuously.
+
+Create moments of stillness where visitors can appreciate the products.
+
+Use a unified animation timing and easing system.
+
+Avoid visible jumps, abrupt resets and competing animations.
+
+## 14. Absolutely forbidden design patterns
+
+The following are unacceptable unless a specific functional requirement makes them necessary:
+
+- Generic SaaS website layouts
+- Ordinary centered hero sections
+- Repetitive rounded service cards
+- Bento grids as the primary design
+- Generic gradients
+- Glassmorphism
+- Floating gradient blobs
+- Excessive gold decoration
+- Pill-shaped labels everywhere
+- Decorative emoji icons
+- Fake luxury slogans
+- Stock photographs unrelated to our products
+- Generic image hover scaling
+- Simple fade-ins presented as advanced interactions
+- Static rectangular photos presented as 3D objects
+- Primitive untextured meshes
+- Large empty sections that appear unfinished
+- Identical layouts across every collection page
+- Placeholder images in a supposedly finished deployment
+
+Do not make the website look like a template assembled by an AI.
+
+Do not optimize for the easiest possible implementation.
+
+Optimize for a distinctive, coherent visual experience.
+
+## 15. Technical architecture
+
+Inspect the existing repository.
+
+Create a Git checkpoint before making major changes.
+
+Select an architecture appropriate to this project rather than blindly installing frameworks.
+
+Potential technologies include:
+
+- TypeScript
+- React
+- Vite or an appropriate statically exportable framework
+- Three.js
+- React Three Fiber
+- GSAP and ScrollTrigger
+- Custom GLSL shaders
+- Optimized image processing
+- glTF or GLB assets when appropriate
+
+The website is currently hosted on GitHub Pages.
+
+Preserve compatibility with:
+https://kismat1106.github.io/shiwanisadies/
+
+Correctly configure the repository base path, static asset URLs, collection navigation and direct page loading.
+
+Do not introduce a mandatory server runtime incompatible with the current hosting.
+
+Ensure all deployed routes and assets actually work.
+
+Do not introduce broken links or development-only features.
+
+## 16. Performance and accessibility
+
+Create a visually exceptional desktop experience without neglecting mobile visitors.
+
+Use adaptive rendering quality.
+
+Cap device pixel ratio appropriately.
+
+Lazy-load heavy scenes.
+
+Pause inactive rendering.
+
+Optimize textures and image files.
+
+Dispose of unused GPU resources.
+
+Do not allow multiple unnecessary WebGL contexts to consume excessive memory.
+
+Provide reduced-motion alternatives.
+
+Provide keyboard-accessible navigation.
+
+Keep the site usable if WebGL is unavailable.
+
+On mobile, replace cursor-dependent effects with intentional touch and scroll interactions.
+
+Do not merely disable all the interesting effects and leave a generic page.
+
+Mobile must have its own polished visual composition.
+
+## 17. Mandatory execution workflow
+
+Do not respond with another conceptual plan and then stop.
+
+Carry out the implementation.
+
+First, inspect the repository, existing deployed website, available assets and references.
+
+Create or update DESIGN_BRIEF.md with this entire brief.
+
+Create a clear list of available and missing visual assets.
+
+Establish a completely new visual direction.
+
+Build the following in order:
+
+1. The environmental background.
+2. The opening scene and logo reveal.
+3. The photorealistic cursor-responsive fabric prototype.
+4. The scroll-driven collections experience.
+5. The collection detail pages.
+6. The spatial tunnel archive.
+7. Authentic product photography integration.
+8. Mobile and accessibility adaptations.
+9. Deployment and browser testing.
+
+Work iteratively.
+
+Do not build all the sections using primitive placeholders and claim completion.
+
+Develop and visually refine each major interaction before integrating it.
+
+If required assets are missing, continue with the independently implementable parts and report the specific blocker. Clearly distinguish temporary previews from completed features.
+
+## 18. Visual quality assurance — mandatory
+
+Run the website in an actual browser.
+
+Use browser automation and screenshots wherever available.
+
+Capture the following states:
+
+- Initial homepage at 1440 × 900
+- Initial homepage at 1920 × 1080
+- Logo reveal at intermediate scroll positions
+- Cursor-responsive fabric in multiple positions
+- Every collection transition
+- Boutique collection interactive hero
+- Multiple positions inside the spatial gallery
+- Mobile homepage at approximately 390 × 844
+- Mobile collection page
+
+Inspect the rendered screenshots visually.
+
+Do not rely exclusively on DOM inspection.
+
+Verify actual pointer movement and scroll interactions.
+
+Check browser console errors, failed asset requests and rendering problems.
+
+Compare the composition, visual density, dimensionality, polish and motion quality with the reference websites.
+
+Fix visible shortcomings and repeat the tests.
+
+A feature is not complete simply because the corresponding component exists in the repository.
+
+A feature is complete only when the rendered result convincingly satisfies its visual and functional requirement.
+
+## 19. Acceptance criteria
+
+The redesigned website will be rejected if:
+
+- It still resembles the previous basic website.
+- The fabric does not resemble a convincing embroidered textile.
+- The cursor interaction is merely a moving photograph.
+- The background is merely a generic gradient.
+- The collection presentation is a basic list or card grid.
+- The hand-held garment composition is missing or visibly artificial.
+- The collection pages lack genuine interactive dimensionality.
+- The tunnel gallery is merely an ordinary slider.
+- The imagery does not accurately represent our products.
+- The design appears to come from a generic AI website template.
+- The deployed website does not match the tested local version.
+
+Be critical of your own visual output.
+
+Do not confuse technical completion with artistic success.
+
+## 20. Final instruction
+
+I am not asking for more effects.
+
+I am asking for better art direction, more convincing visual assets, sophisticated implementation and a cohesive creative experience.
+
+The references are ambitious because I want the website to be ambitious.
+
+The final result should feel like a collaboration between a luxury fashion house and a world-class interactive design studio.
+
+Make Shiwani Sadies memorable.
+
+Make the fabric the protagonist.
+
+Begin the redesign now.
+
+---
+
+# Historical commission and conversation notes
+
 # PROJECT: AN IMMERSIVE DIGITAL FASHION HOUSE
 
 Act as a world-class creative director, senior frontend engineer, interactive experience designer, WebGL developer, motion designer and luxury fashion art director.

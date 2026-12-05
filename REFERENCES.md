@@ -19,3 +19,11 @@ Record the scroll, pointer, timing, transitions, and layering observed on each l
 - Metalab showed reflective forms layered behind fixed foreground typography. The highlights and form positions shifted subtly between views. Use muted cloth-like light and generous negative space for the showroom.
 - Lusion stayed at its black opening counter. The 3D object and pointer response were unverified.
 - Josh Puckett opened on a light biography and project list with ordinary vertical scrolling. The described tunnel was unverified on the current homepage.
+
+## Redesign browser review, 5 December 2026
+
+- MANA rendered its three-line oversized typography on cream and a floating, tilted can against green after scrolling. The chapter sequence adapts this change of scale, isolated silhouette and synchronized colour shift. The hand pose follows the written direction.
+- Metalab's violet highlights travel across a nearly black folded form behind the interface. The exhibition uses illuminated stage curtains, floor reflections and a separately suspended embroidered foreground.
+- Lando changed from a pale contoured field to a dark field with a small anchored mark. The opening transfers visual emphasis from the pallu to the supplied circular logo. The helmet interaction could not be confirmed live.
+- Josh Puckett's current project list showed an angled image over its typography. The exhibition tunnel follows the owner's installation references and specified camera travel.
+- Lusion progressed through its loading counter in the captured interval. The boutique sculpture follows the owner's specified curvature, scale and lighting.

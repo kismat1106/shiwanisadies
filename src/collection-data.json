@@ -1,8 +1,96 @@
 [
-  {"slug":"boutique-sarees","title":"Boutique sarees","tone":"#efe4d6"},
-  {"slug":"sarees","title":"Traditional sarees","tone":"#e9ddce"},
-  {"slug":"designer-sarees","title":"Designer sarees","tone":"#e4d2c7"},
-  {"slug":"kurthas","title":"Kurthas","tone":"#e2e2d6"},
-  {"slug":"blouses","title":"Blouses","tone":"#e8d8d3"},
-  {"slug":"menswear","title":"Gents’ coats and pants","tone":"#d9d5cd"}
+  {
+    "slug": "boutique-sarees",
+    "title": "Boutique sarees",
+    "lines": [
+      "Boutique",
+      "sarees"
+    ],
+    "tone": "#231617",
+    "paper": "#edddd4",
+    "ink": "#3c171c",
+    "movement": "suspend",
+    "focus": "52% 48%",
+    "motif": "The embroidered edge",
+    "note": "Follow the border from the weight of the fold to the free end of the pallu.",
+    "artDescription": "A hand lifts the gold border of a crimson saree, gathering the pallu into deep folds."
+  },
+  {
+    "slug": "sarees",
+    "title": "Traditional sarees",
+    "lines": [
+      "Traditional",
+      "sarees"
+    ],
+    "tone": "#162421",
+    "paper": "#dce3d8",
+    "ink": "#20342c",
+    "movement": "unfold",
+    "focus": "50% 53%",
+    "motif": "Rhythm of the pleat",
+    "note": "Read the length of the cloth through its pleats, then follow the line of the drape.",
+    "artDescription": "Light catches the narrow gold edge of saffron silk as two pleats cross."
+  },
+  {
+    "slug": "designer-sarees",
+    "title": "Designer sarees",
+    "lines": [
+      "Designer",
+      "sarees"
+    ],
+    "tone": "#211a24",
+    "paper": "#ebe1e8",
+    "ink": "#392739",
+    "movement": "turn",
+    "focus": "54% 51%",
+    "motif": "A change of direction",
+    "note": "A twist changes the silhouette. The light catches one face of the fabric as the other turns away.",
+    "artDescription": "A translucent teal and silver textile twists upward in two open loops."
+  },
+  {
+    "slug": "kurthas",
+    "title": "Kurthas",
+    "lines": [
+      "Kurthas"
+    ],
+    "tone": "#22271e",
+    "paper": "#e2e4d6",
+    "ink": "#2d3324",
+    "movement": "hang",
+    "focus": "50% 48%",
+    "motif": "The long line",
+    "note": "Trace the continuous line from shoulder to hem, with the neckline as its point of origin.",
+    "artDescription": "An unoccupied clay-coloured kurtha turns in the light, one sleeve reaching outward."
+  },
+  {
+    "slug": "blouses",
+    "title": "Blouses",
+    "lines": [
+      "Blouses"
+    ],
+    "tone": "#281e19",
+    "paper": "#ece1d4",
+    "ink": "#3e2d25",
+    "movement": "detail",
+    "focus": "50% 50%",
+    "motif": "Close to the seam",
+    "note": "A closer view brings the neckline, sleeve and edge into the same conversation.",
+    "artDescription": "Gold and pearl trims outline the scalloped back of a burgundy blouse."
+  },
+  {
+    "slug": "menswear",
+    "title": "Gents’ coats and pants",
+    "lines": [
+      "Coats",
+      "& pants"
+    ],
+    "tone": "#191d21",
+    "paper": "#dce0e2",
+    "ink": "#222b30",
+    "movement": "tailor",
+    "focus": "48% 50%",
+    "motif": "Line and structure",
+    "note": "Follow the shoulder into the lapel, then the long vertical line of the trouser.",
+    "artDescription": "A charcoal tailored coat, viewed close enough to see the weave along its lapel."
+  }
 ]

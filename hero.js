@@ -26,3 +26,15 @@ window.addEventListener('scroll', scheduleUpdate, { passive: true });
 window.addEventListener('resize', scheduleUpdate);
 window.addEventListener('pageshow', scheduleUpdate);
 new ResizeObserver(scheduleUpdate).observe(hero);
+
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+stage.addEventListener('pointermove', event => {
+  if (!motion.matches) return;
+  const rect = stage.getBoundingClientRect();
+  hero.style.setProperty('--px', 2 * event.clientX / rect.width - 1);
+  hero.style.setProperty('--py', 2 * (event.clientY - rect.top) / rect.height - 1);
+}, {passive:true});
+stage.addEventListener('pointerleave', () => {
+  hero.style.setProperty('--px', 0);
+  hero.style.setProperty('--py', 0);
+});

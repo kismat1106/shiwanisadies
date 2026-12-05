@@ -1,54 +1,112 @@
-// The UV grid is both the pattern cut and the material coordinate system.
-// Fold the surface in object space so embroidery stays stitched to the hem.
-const vertex = `
+// The centre line turns back through camera depth. The cross section twists
+// independently so that both faces of the pallu become visible at the turn.
+const surface = `
   attribute vec2 uv;
-  varying vec2 weave;
-  varying vec3 normal;
-  uniform float phase;
+  uniform float phase, wideDrape;
   uniform vec2 pull;
-  uniform float aspect;
-
-  vec3 drape(vec2 p) {
-    float u = p.x, v = p.y - .5;
-    float wave = u * 6.15 + .32 * sin(phase) + .55 * v;
-    float fold = sin(wave);
-    float twist = .22 + .90 * sin(u * 5.8 - .6) + pull.x * (u - .38);
-    float fringe = .012 * cos(u * 182.) * smoothstep(.84, 1., p.y);
-    float width = .45 + .10 * sin(u * 4.2);
-    float y = .19 * sin(u * 5.35 - .8) + .13 * (u - .5);
-    float z = .38 * fold * fold + .045 * sin(wave * 2.8 + v * 4.);
-    y -= (v + fringe) * width * cos(twist);
-    z += v * width * sin(twist) + pull.y * sin(u * 3.14) * .16;
-    return vec3((u - .5) * 1.64 + v * .15 * cos(wave), y, z);
+  varying vec2 weave;
+  varying vec3 position, tangent, bitangent, shadowCoord;
+  vec3 cloth(vec2 p) {
+    float t = p.x;
+    float hem = .011 * sin(t * 199.) * smoothstep(.90, 1., p.y);
+    float w = p.y - .5 + hem;
+    float lag = sin(t * 4.6 + phase) * .045;
+    float sweep = 6.2 * t - 1.9 + lag;
+    float wave = sin(sweep * .85);
+    vec3 spine = vec3(1.65 * (t - .5) + .20 * sin(sweep),
+                      .28 * sin(sweep + .4) + .49 * (t - .5),
+                      .18 * wave * wave + .27 * cos(sweep - .42));
+    float roll = -.33 + 1.82 * sin(sweep - .20) + pull.x * (.26 + .62*t);
+    float width = .55 + .095 * cos(4.3 * t - 1.);
+    float reed = sin(t * 24. + 1.8 * w + lag) * .027;
+    spine += w * width * vec3(-.18 + .31 * cos(sweep),
+                               -cos(roll), sin(roll));
+    spine.z += reed * (.5 + w*w) + w*w*.10 + pull.y * sin(t*3.14)*.21;
+    spine.y += pull.y * .13 * sin(sweep) + .034 * sin(12.*t + 4.*w + lag);
+    // The exhibition sculpture opens into a broader drape than the cursor swatch.
+    float slack = sin(3.14159*t);
+    float gather = sin(14.*w + 5.*t + .4*sin(t*9.) + pull.x*.3);
+    float ridge = gather * (.052 + .044*slack) + .016*sin(30.*w - 8.*t);
+    spine.z += ridge * (.56 + wideDrape) + wideDrape*.16*sin(9.*t + w*3.);
+    spine.y += wideDrape*(w*.42*(-cos(roll))-.24*slack*slack+.115*sin(t*8.9));
+    spine.x += wideDrape*(.08*sin(8.*t)+w*.23*sin(roll));
+    spine.y += .035*gather*slack*w;
+    return spine;
   }
+  vec3 lamp(vec3 p) {
+    vec3 light = normalize(vec3(-.51, .67, .72));
+    vec3 right = normalize(cross(vec3(0.,1.,0.), light));
+    vec3 up = cross(light,right);
+    return vec3(dot(p,right)*.79, dot(p,up)*.88, -dot(p,light)*.78);
+  }
+`;
+
+const vertex = surface + `
+  uniform float aspect;
+  uniform bool lightPass;
   void main() {
-    vec3 point = drape(uv);
-    vec3 du = drape(uv + vec2(.001, 0.)) - point;
-    vec3 dv = drape(uv + vec2(0., .001)) - point;
-    normal = normalize(cross(dv, du));
-    float tilt = .28 + pull.x * .15;
-    mat2 rotate = mat2(cos(tilt), sin(tilt), -sin(tilt), cos(tilt));
-    vec2 pos = rotate * point.xy;
-    float camera = 1. - point.z * .32;
-    gl_Position = vec4(vec2(pos.x, pos.y * aspect) * min(1., 1.40 / aspect), -.4 * point.z, camera);
+    position = cloth(uv);
     weave = uv;
+    shadowCoord = lamp(position) * .5 + .5;
+    if (lightPass) {
+      gl_Position = vec4(lamp(position), 1.);
+    } else {
+      tangent = normalize(cloth(uv + vec2(.0007,0.)) - position);
+      bitangent = normalize(cloth(uv + vec2(0.,.0007)) - position);
+      float yaw = .16 * pull.x;
+      vec2 rot = mat2(cos(yaw), -sin(yaw), sin(yaw), cos(yaw)) * position.xz;
+      vec2 projected = vec2(rot.x, position.y * aspect);
+      gl_Position = vec4(projected * min(.98, 1.66/aspect), -rot.y*.45, 1.-rot.y*.20);
+    }
   }`;
 
 const fragment = `
-  precision mediump float;
-  uniform sampler2D textile;
+  precision highp float;
+  uniform sampler2D textile, relief, shadows;
+  uniform bool lightPass;
   varying vec2 weave;
-  varying vec3 normal;
+  varying vec3 position, tangent, bitangent, shadowCoord;
+
+  float visibility() {
+    float sum = 0.;
+    for (int j=-1;j<=1;j++) {
+      for (int i=-1;i<=1;i++) {
+        vec2 packedDepth = texture2D(shadows,shadowCoord.xy + vec2(float(i),float(j))/512.).rg;
+        float depth = packedDepth.r + packedDepth.g/255.;
+        sum += step(shadowCoord.z - .0045,depth);
+      }
+    }
+    return .40 + .60*sum/9.;
+  }
   void main() {
-    vec3 thread = texture2D(textile, weave).rgb;
-    vec3 n = normalize(normal);
-    if (n.z < 0.) n = -n;
-    vec3 light = normalize(vec3(-.5, .65, .86));
-    float diffuse = max(0., dot(n, light));
-    float glint = pow(max(0., dot(n, normalize(light + vec3(0., 0., 1.)))), 20.);
-    float metallic = smoothstep(.25, .62, thread.g);
-    gl_FragColor = vec4(thread * (.60 + .55 * diffuse) +
-      vec3(1., .83, .56) * glint * (.04 + .26 * metallic), 1.);
+    if (lightPass) {
+      float z = gl_FragCoord.z * 255.;
+      gl_FragColor = vec4(floor(z)/255.,fract(z),0.,1.);
+      return;
+    }
+    vec3 color = texture2D(textile,weave).rgb;
+    vec3 map = texture2D(relief,weave).rgb;
+    vec3 t = normalize(tangent);
+    vec3 n = normalize(cross(bitangent,t));
+    vec3 b = normalize(cross(t,n));
+    if (!gl_FrontFacing) n = -n;
+    n = normalize(n + .78*((map.r*2.-1.)*t + (map.g*2.-1.)*b));
+    vec3 v = normalize(vec3(0.,0.,4.)-position);
+    if (dot(n,v)<0.) n=-n;
+    vec3 l = normalize(vec3(-.51,.67,.72)), h = normalize(l+v);
+    float nl = max(.001,dot(n,l)), nv = max(.001,dot(n,v)), nh = max(.001,dot(n,h));
+    float rough = clamp(map.b,.26,.82), a2 = pow(rough,4.);
+    float d = a2 / (3.14159 * pow(nh*nh*(a2-1.)+1.,2.));
+    float k = (rough+1.)*(rough+1.)*.125;
+    float smith = 1. / (4.*(nv*(1.-k)+k)*(nl*(1.-k)+k));
+    float metal = smoothstep(.10,.48,color.g) * .88;
+    vec3 albedo = pow(color,vec3(2.2));
+    vec3 f0 = mix(vec3(.042),albedo,metal);
+    vec3 fresnel = f0 + (1.-f0)*pow(1.-max(0.,dot(v,h)),5.);
+    vec3 direct = (albedo*(1.-.65*metal) + d*smith*fresnel) * nl * 1.6;
+    float sheen = pow(1.-nv,3.) * (.11 + .10*abs(dot(b,h)));
+    vec3 radiance = .32*albedo + visibility() * direct + sheen*color;
+    gl_FragColor = vec4(pow(max(radiance,vec3(0.)),vec3(1./2.2)),1.);
   }`;
 
 function makeGrid(columns, rows) {
@@ -68,18 +126,25 @@ function makeGrid(columns, rows) {
 }
 
 export async function loadFabric(canvas) {
-  const image = new Image();
-  image.src = new URL('../assets/artwork/embroidered-silk.webp', import.meta.url);
-  await image.decode();
+  const images = await Promise.all(['embroidered-silk.webp', 'silk-relief.webp'].map(async name => {
+    const image = new Image();
+    image.src = new URL('../assets/artwork/' + name, import.meta.url);
+    await image.decode();
+    return image;
+  }));
   const gl = canvas.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'low-power' });
   if (!gl) throw new Error('WebGL unavailable');
   const program = gl.createProgram();
   const shaders = [], buffers = [];
-  const texture = gl.createTexture();
+  const textures = [gl.createTexture(), gl.createTexture(), gl.createTexture()];
+  const shadowTarget = gl.createFramebuffer();
+  const shadowDepth = gl.createRenderbuffer();
   function dispose() {
     buffers.forEach(buffer => gl.deleteBuffer(buffer));
     shaders.forEach(shader => gl.deleteShader(shader));
-    gl.deleteTexture(texture);
+    textures.forEach(texture => gl.deleteTexture(texture));
+    gl.deleteFramebuffer(shadowTarget);
+    gl.deleteRenderbuffer(shadowDepth);
     gl.deleteProgram(program);
   }
   try {
@@ -94,7 +159,7 @@ export async function loadFabric(canvas) {
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
-    const { coords, faces } = makeGrid(132, 24);
+    const { coords, faces } = makeGrid(200, 36);
     for (const [target, data] of [[gl.ARRAY_BUFFER, coords], [gl.ELEMENT_ARRAY_BUFFER, faces]]) {
       const buffer = gl.createBuffer();
       buffers.push(buffer);
@@ -104,14 +169,32 @@ export async function loadFabric(canvas) {
     const uv = gl.getAttribLocation(program, 'uv');
     gl.enableVertexAttribArray(uv);
     gl.vertexAttribPointer(uv, 2, gl.FLOAT, false, 0, 0);
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    textures.forEach((texture, i) => {
+      gl.activeTexture(gl.TEXTURE0 + i);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      if (i < 2) {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, images[i]);
+      } else {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 512, 512, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      }
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, i === 2 ? gl.NEAREST : gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, i === 2 ? gl.NEAREST : gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.uniform1i(gl.getUniformLocation(program, ['textile','relief','shadows'][i]), i);
+    });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, shadowTarget);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, textures[2], 0);
+    gl.bindRenderbuffer(gl.RENDERBUFFER, shadowDepth);
+    gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, 512, 512);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, shadowDepth);
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE)
+      throw new Error('Fabric shadow buffer unavailable');
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.enable(gl.DEPTH_TEST);
     const location = name => gl.getUniformLocation(program, name);
-    const phase = location('phase'), pull = location('pull'), aspect = location('aspect');
+    gl.uniform1f(location('wideDrape'), canvas.classList.contains('collection-sculpture') ? 1 : 0);
+    const phase = location('phase'), pull = location('pull'), aspect = location('aspect'), lightPass = location('lightPass');
     return {
       dispose,
       render(time, x, y) {
@@ -126,6 +209,19 @@ export async function loadFabric(canvas) {
         gl.uniform1f(aspect, width / height);
         gl.uniform1f(phase, time);
         gl.uniform2f(pull, x, y);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, shadowTarget);
+        gl.activeTexture(gl.TEXTURE2);
+        gl.bindTexture(gl.TEXTURE_2D, null);
+        gl.uniform1i(lightPass, 1);
+        gl.viewport(0, 0, 512, 512);
+        gl.clearColor(1, 1, 1, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.drawElements(gl.TRIANGLES, faces.length, gl.UNSIGNED_SHORT, 0);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.bindTexture(gl.TEXTURE_2D, textures[2]);
+        gl.uniform1i(lightPass, 0);
+        gl.viewport(0, 0, width, height);
+        gl.clearColor(0, 0, 0, 0);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.drawElements(gl.TRIANGLES, faces.length, gl.UNSIGNED_SHORT, 0);
       }

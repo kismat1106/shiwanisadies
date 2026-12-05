@@ -1,0 +1,13 @@
+.archive { background:#171317; color:#f2e8dd; padding:9svh 0 4svh }
+.archive-heading { margin:0 6vw 3vh }.archive-heading p { font:1rem/1.5 Arial,sans-serif }.archive-heading .overline {font-size:.7rem}.archive h2 {font:400 clamp(3.3rem,7.5vw,9rem)/.98 Georgia;letter-spacing:-.075em;margin:0}
+.archive-images {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(1rem,4vw,3rem);padding:2rem 6vw}
+.archive-images button {background:none;color:inherit;border:0;padding:0;cursor:zoom-in;text-align:left}
+.archive-images img {width:100%;height:auto;display:block;object-fit:contain}.archive-images small {display:block;font: .73rem/1.3 Arial,sans-serif;padding:.65rem 0}
+.archive-dialog {color:#fff2e9;background:#1f181c;border:1px solid #fff5;max-width:90vw;max-height:96svh;padding:1rem}
+.archive-dialog img {display:block;max-width:80vw;max-height:75svh;object-fit:contain}.archive-dialog button {background:transparent;color:inherit;border:1px solid #fff7;padding:.55rem 1rem;cursor:pointer;margin-bottom:.5rem}.archive-dialog::backdrop {background:#100a0eee}
+.spatial .archive-corridor {height:var(--distance)}
+.spatial .archive-images {display:block;position:sticky;top:0;height:100svh;overflow:clip;perspective:850px;background:url('../assets/artwork/stage.webp') center/cover}
+.spatial .archive-images button {position:absolute;top:8%;left:11%;width:min(41vw,56svh);transform-origin:center;box-shadow:0 22px 60px #0c030865;background:#21171c}
+.spatial .archive-images button:nth-child(even) {left:auto;right:10%;top:17%}.spatial .archive-images button:nth-child(3n) {top:12%}.spatial .archive-images small {padding:.6rem .8rem}
+.spatial .archive-images button:nth-child(4n+3) {left:21%;top:6%}
+.spatial .archive-images button:nth-child(4n) {right:19%;top:20%}

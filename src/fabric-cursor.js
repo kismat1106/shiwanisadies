@@ -1,4 +1,4 @@
-import { loadFabric } from './fabric-mesh.js';
+
 
 const canvas = document.createElement('canvas');
 canvas.className = 'fabric-cursor';
@@ -24,13 +24,14 @@ function animate(now) {
   opacity += ((visible ? 1 : 0) - opacity) * (1 - Math.exp(-12 * dt));
   canvas.style.opacity = opacity;
   canvas.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
-  mesh.render(now * .00055, clamp((targetX - x) / 65, -1, 1), clamp(vy / 280, -1, 1));
-  if (visible || opacity > .015) frame = requestAnimationFrame(animate);
-  else canvas.style.opacity = 0;
+  mesh.render(.12 * Math.sin(x / 170) + .3 * Math.sin(y / 190), clamp((targetX - x) / 65, -1, 1), clamp(vy / 280, -1, 1));
+  if ((visible && (Math.abs(targetX-x) + Math.abs(targetY-y) + Math.abs(vx) + Math.abs(vy) > .1 || opacity < .995)) || (!visible && opacity > .015)) frame = requestAnimationFrame(animate);
+  else if (!visible) canvas.style.opacity = 0;
 }
 
 function hide(immediate = false) {
   visible = false;
+  if (!immediate && mesh && !frame && opacity > .015) { lastTime = performance.now(); frame = requestAnimationFrame(animate); }
   if (immediate) {
     cancelAnimationFrame(frame);
     frame = opacity = 0;
@@ -42,27 +43,26 @@ async function show(px, py) {
   if (!motion.matches || unavailable || document.hidden || disposed) return;
   targetX = px;
   targetY = py;
+  const entering = !visible;
   visible = true;
   if (loading) return;
   if (!mesh) {
     loading = true;
-    try { mesh = await loadFabric(canvas); }
+    try { const {loadFabric} = await import('./fabric-mesh.js'); mesh = await loadFabric(canvas); }
     catch { unavailable = true; }
     finally { loading = false; }
   }
   if (disposed) { mesh?.dispose(); mesh = null; return; }
   if (!mesh || !visible || frame) return;
-  x = targetX;
-  y = targetY;
-  vx = vy = 0;
+  if (entering) { x = targetX; y = targetY; vx = vy = 0; }
   lastTime = performance.now();
   frame = requestAnimationFrame(animate);
 }
 
-const protectedElements = 'a, button, input, textarea, select, nav, h1, h2, h3, p, footer, dialog';
+const protectedElements = 'a, button, input, textarea, select, nav, footer, dialog';
 document.addEventListener('pointermove', event => {
   if (!fine.matches || event.pointerType === 'touch') return;
-  if (!event.target.closest('[data-fabric]') || event.target.closest(protectedElements)) return hide(true);
+  if (!event.target.closest('[data-fabric]') || event.target.closest(protectedElements)) return hide();
   show(event.clientX, event.clientY);
 }, { passive: true });
 
