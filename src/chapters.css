@@ -78,3 +78,5 @@ a { color:inherit }
 .room-contact .contact-links a { font:1rem/1.35 Arial,sans-serif }
 .room-contact p { font:1rem/1.5 Arial,sans-serif }
 [data-category="sarees"] { --image-focus:65% 0%!important }
+.contact-links a { display:inline-flex!important; align-items:center; gap:.85rem; min-height:2.75rem }
+.contact-links svg { width:1.35rem; height:1.35rem; flex:none }
