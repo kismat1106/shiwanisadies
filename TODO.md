@@ -29,3 +29,8 @@
 ## Browser captures
 
 The dated QA folder contains the opening, logo states, pointer tests, held chapters, transitions, detail pages, tunnel positions and mobile views. [Open the captures](docs/qa/2026-12-05/)
+
+## Publication check
+
+- [x] Pushed the redesign commit 5f69da1 directly to GitHub main. Compared 31 files served by GitHub Pages with the local release, including the homepage, six collection routes, isolated study, JavaScript, styles and artwork. All 31 matched byte for byte.
+- [x] Opened the production homepage in shared Chromium. A separate production browser run entered Collections, advanced to traditional sarees and opened its interactive detail page with zero JavaScript errors or failed HTTP responses.
