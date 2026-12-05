@@ -18,7 +18,7 @@ a { color:inherit }
 .chapter-kicker,.chapter-caption,.room-index,.room-label,.room-foot,.chapter-enter { font:500 .74rem/1.4 Arial,sans-serif;letter-spacing:.11em; text-transform:uppercase }
 .chapter-kicker,.room-index { margin:0 0 2rem }.chapter-kicker span,.room-index span { opacity:.7; margin-left:.55rem }
 .chapter-enter { display:inline-flex; gap:1.8rem; align-items:center; margin-top:3rem; text-decoration:none; padding:.5rem 0; border-bottom:1px solid #fff8 }
-.chapter-caption { position:absolute; right:5vw; bottom:4.5vh; margin:0; padding:.35rem .5rem; background:#21171aa3; font-size:.6rem }
+.chapter-caption { position:absolute; right:5vw; bottom:4.5vh; margin:0; padding:0; font-size:.6rem }
 .chapter-navigation { position:absolute; left:6vw; bottom:4.5svh; z-index:4; display:flex; gap:.55rem }
 .chapter-navigation button { width:42px; height:42px; border:1px solid #fff8; background:#21171ab8; color:white; font:1.25rem Georgia; border-radius:50%; cursor:pointer }
 .chapter-navigation button:disabled { opacity:.35; cursor:default }
@@ -80,3 +80,5 @@ a { color:inherit }
 [data-category="sarees"] { --image-focus:65% 0%!important }
 .contact-links a { display:inline-flex!important; align-items:center; gap:.5rem; min-height:2.75rem }
 .contact-links svg { width:1rem; height:1rem; flex:none }
+
+.chapter-caption img, .room-credit-logo { display:block; width:2rem; height:2rem; border-radius:50%; object-fit:cover }

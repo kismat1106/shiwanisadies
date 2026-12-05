@@ -28,7 +28,7 @@ def chapter(item, index):
     <h3 class="chapter-title"><a href="{href}" aria-label="{title}">{title_lines(item)}</a></h3>
     <a class="chapter-enter" href="{href}" aria-label="Explore {title}">Explore collection <span aria-hidden="true" class="diagonal"></span></a>
   </div>
-  <p class="chapter-caption" data-credit>Exhibition artwork</p>
+  <div class="chapter-caption"><img src="assets/logo.png" alt="Shiwani Sadies" width="32" height="32"></div>
 </article>'''
 
 
@@ -83,13 +83,13 @@ def detail_page(item, index):
         <p class="room-index">Collection {index+1:02d} <span>/ {total:02d}</span></p>
         <h1 class="chapter-title" aria-label="{title}">{title_lines(item)}</h1>
       </div>
-      <div class="room-foot"><a href="#collection-notes">Collection notes <span aria-hidden="true">↓</span></a><span data-credit>Exhibition artwork</span></div>
+      <div class="room-foot"><a href="#collection-notes">Collection notes <span aria-hidden="true">↓</span></a><img class="room-credit-logo" src="../../assets/logo.png" alt="Shiwani Sadies" width="32" height="32"></div>
     </header>
     <section class="room-notes" id="collection-notes" aria-labelledby="notes-heading">
       <div><p class="room-label">Collection notes</p><h2 id="notes-heading">{escape(item["motif"])}</h2><p class="room-note">{escape(item["note"])}</p></div>
       <figure class="room-plate">
         <img src="{art}" alt="" loading="lazy" decoding="async">
-        <figcaption data-credit>Exhibition artwork · detail</figcaption>
+        <figcaption data-credit>Illustrative textile study</figcaption>
       </figure>
     </section>
     <section class="archive" id="gallery" data-archive hidden aria-labelledby="archive-title">

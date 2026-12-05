@@ -76,7 +76,7 @@ if (archive) approvedPhotos().then(photos => {
       const image = chapter.querySelector('img');
       image.src = photo.src;
       image.alt = photo.alt;
-      chapter.querySelector('[data-credit]').textContent = photo.title + ' · Boutique archive';
+
     });
   } else if (category) {
     const plate = document.querySelector('.room-plate');
